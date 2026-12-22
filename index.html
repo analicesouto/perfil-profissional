@@ -723,7 +723,7 @@
       h('div', { class: 'stack' }, state.stack.map(function (_, i) {
         return h('div', { class: 'card' },
           delBtn(['stack'], i, true),
-          h('div', { class: 'hd' }, icon(STACK_ICONS[i] || 'layers'), T('h3', '', ['stack', i, 'cat'])),
+          h('div', { class: 'hd' }, icon(STACK_ICONS[i] || 'layers'), T('h3', '', ['Ferramentas', i, 'cat'])),
           chips(['stack', i, 'items']));
       })),
       editing ? addBtn('+ Adicionar categoria', function () { state.stack.push({ cat: 'Nova categoria', items: ['Nova tecnologia'] }); }) : null
