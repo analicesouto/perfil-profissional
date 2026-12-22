@@ -309,9 +309,9 @@
     <div class="brand">IBM · QUALITY ENGINEERING</div>
     <nav class="nav" aria-label="Seções">
       <a href="#academic">Formação Acadêmica</a>
-      <a href="#journey">Journey</a>
-      <a href="#contributions">Contributions</a>
-      <a href="#stack">Stack</a>
+      <a href="#journey">Jornada</a>
+      <a href="#contributions">Contribuições</a>
+      <a href="#stack">Ferramentas</a>
       <a href="#ai">Inovação & IA</a>
       <a href="#certifications">Certificações</a>
     </nav>
@@ -391,7 +391,7 @@
     ],
     effort: {
       title: 'Distribuição do esforço em 2026',
-      client: 'Cliente: Bradesco Seguros | Janeiro de 2026 – Dezembro de 2026',
+      client: 'Cliente: Bradesco Seguros | Janeiro de 2026 – Janeiro de 2026',
       projects: [
         { name: 'Serviços GPRS', period: 'Janeiro de 2026 – Dezembro de 2026', bullets: [
           'Atuação em diferentes etapas do ciclo de desenvolvimento, integrando qualidade técnica, visão de negócio e metodologias ágeis.',
@@ -408,7 +408,7 @@
           'Validação de adaptações em campos e estruturas de banco de dados para suportar o novo formato de CNPJ.',
           'Trabalho colaborativo com desenvolvedores no planejamento, execução de testes e identificação de inconsistências.'
         ] },
-        { name: 'Auditoria Médica', period: 'Novembro de 2026 – Dezembro de 2026', bullets: [
+        { name: 'Auditoria Médica', period: 'Novembro de 2026 – Janeiro de 2026', bullets: [
           'Atuação na qualidade de sistemas legados (Web) e soluções baseadas em microsserviços.',
           'Planejamento, elaboração e execução de cenários de testes, validação de funcionalidades e identificação de inconsistências.',
           'Colaboração com desenvolvedores para validação das implementações e garantia da qualidade das entregas.'
@@ -416,12 +416,12 @@
       ]
     },
     stack: [
-      { cat: 'Linguagens & Desenvolvimento', items: ['Java', 'Gherkin', 'SQL', 'GeneXus'] },
+      { cat: 'Linguagens & Desenvolvimento', items: [ 'Gherkin', 'SQL', 'GeneXus'] },
       { cat: 'Automação & Frameworks de Testes', items: ['REST Assured', 'Cucumber (BDD)', 'JUnit', 'Maven', 'TDD / BDD'] },
       { cat: 'Arquitetura & Testes de APIs', items: ['Microsserviços', 'APIs REST', 'Insomnia', 'Validação de Contratos'] },
       { cat: 'Inteligência Artificial & Inovação', items: ['Generative AI', 'IBM Bob (IA)', 'Agentes de IA para Testes', 'Geração de Cenários'] },
       { cat: 'Bancos de Dados & Persistência', items: ['IBM DB2', 'MongoDB', 'Microsoft SQL Server'] },
-      { cat: 'CI/CD, Gestão & Governança Ágil', items: ['Bamboo (CI/CD)', 'Git', 'Jira', 'Micro Focus ALM Octane', 'Confluence'] }
+      { cat: 'CI/CD, Gestão & Governança Ágil', items: ['Bamboo (CI/CD)', 'Git', 'Jira', 'ALM Octane', 'Confluence'] }
     ],
     ai: {
       desc: 'Iniciativas de multiplicação de conhecimento e disseminação de soluções com Inteligência Artificial aplicadas ao processo de qualidade em 2026.',
@@ -612,7 +612,7 @@
 
   function journey() {
     return sec('journey', [
-      head('01 · My Journey', 'Minha Trajetória Profissional'),
+      head('01 · Minha Jornada', 'Minha Trajetória Profissional'),
       h('div', { class: 'jr-list' }, state.journey.map(function (j, i) {
         return h('div', { class: 'jr' },
           h('div', { class: 'card' },
@@ -663,7 +663,7 @@
 
   function contributions() {
     return sec('contributions', [
-      head('02 · My Contributions', 'Impacto em Números'),
+      head('02 · Minhas Contribuições', 'Impacto em Números'),
       h('div', { class: 'notice' }, icon('doc'), T('span', '', ['statsNote'])),
       h('div', { class: 'stats' }, state.stats.map(function (s, i) {
         var prov = s.prov
@@ -718,7 +718,7 @@
 
   function stack() {
     return sec('stack', [
-      head('03 · Technology Stack', 'Tecnologias e Ferramentas de Engenharia de Qualidade',
+      head('03 · Ferramentas', 'Tecnologias e Ferramentas de Engenharia de Qualidade',
         'Competências técnicas estruturadas por afinidade: desenvolvimento, automação, microsserviços, inteligência artificial, persistência e governança ágil.'),
       h('div', { class: 'stack' }, state.stack.map(function (_, i) {
         return h('div', { class: 'card' },
@@ -735,7 +735,7 @@
     if (!ai) return null;
     var ms = ai.milestones || [];
     return sec('ai', [
-      head('04 · Innovation & Knowledge Sharing', 'Iniciativas de Inovação e Compartilhamento com IA'),
+      head('04 · Inovação e Compartilhamento com IA', 'Iniciativas de Inovação e Compartilhamento com IA'),
       ai.desc ? T('p', 'sec-intro', ['ai', 'desc']) : null,
       h('div', { class: 'ai-grid' }, ms.map(function (m, i) {
         return h('div', { class: 'card ai-card' },
