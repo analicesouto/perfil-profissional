@@ -316,11 +316,7 @@
       <a href="#certifications">Certificações</a>
     </nav>
     <div class="actions">
-      <span id="status" class="status">Salvo</span>
-      <button id="btnEdit" class="btn" type="button">Editar</button>
-      <button id="btnSave" class="btn primary" type="button">Salvar</button>
-      <button id="btnPdf" class="btn" type="button">Exportar PDF</button>
-      <button id="btnReset" class="btn ghost" type="button" title="Restaurar conteúdo inicial">Restaurar</button>
+      <button id="btnPdf" class="btn primary" type="button">Exportar PDF</button>
     </div>
   </div>
 </header>
@@ -825,12 +821,9 @@
   /* ================= render ================= */
   function render() {
     var app = document.getElementById('app');
-    document.body.classList.toggle('editing', editing);
     var footer = h('footer', {}, 'Professional Profile · Analice Souto · IBM Quality Engineering');
     document.getElementById('hero').replaceChildren(hero());
     app.replaceChildren(academicSection(), journey(), contributions(), stack(), aiSection(), certificationsSection(), footer);
-    document.getElementById('btnEdit').textContent = editing ? 'Concluir edição' : 'Editar';
-    document.getElementById('btnEdit').classList.toggle('active', editing);
     setupReveal();
     setupCounts();
     firstRender = false;
@@ -867,54 +860,25 @@
     document.querySelectorAll('.val[data-count]').forEach(function (e) { io.observe(e); });
   }
 
-  /* ================= persistência e ações ================= */
-  var statusEl = document.getElementById('status');
+  /* ================= ações ================= */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
 
-  function setDirty(v) {
-    dirty = v;
-    statusEl.textContent = v ? 'Alterações não salvas' : 'Salvo';
-    statusEl.classList.toggle('dirty', v);
-  }
   function toast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
   }
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      setDirty(false);
-      toast('Alterações salvas neste navegador.');
-    } catch (e) {
-      toast('Não foi possível salvar: armazenamento do navegador indisponível.');
-    }
-  }
 
-  document.getElementById('btnEdit').addEventListener('click', function () {
-    editing = !editing;
-    render();
-    toast(editing ? 'Modo de edição ativo: clique nos textos para editar.' : 'Edição concluída. Use Salvar para manter as alterações.');
-  });
-  document.getElementById('btnSave').addEventListener('click', save);
-  document.getElementById('btnPdf').addEventListener('click', function () {
-    if (editing) { editing = false; render(); }
-    toast('Na janela de impressão, escolha “Salvar como PDF” e ative “Gráficos de segundo plano”.');
-    setTimeout(function () { window.print(); }, 700);
-  });
-  document.getElementById('btnReset').addEventListener('click', function () {
-    if (!window.confirm('Restaurar o conteúdo inicial? As alterações salvas serão removidas.')) return;
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
-    state = clone(DEFAULT);
-    setDirty(false);
-    render();
-    toast('Conteúdo inicial restaurado.');
-  });
-  window.addEventListener('beforeunload', function (e) {
-    if (dirty) { e.preventDefault(); e.returnValue = ''; }
-  });
+  var btnPdf = document.getElementById('btnPdf');
+  if (btnPdf) {
+    btnPdf.addEventListener('click', function () {
+      toast('Na janela de impressão, escolha “Salvar como PDF” e marque “Gráficos de segundo plano”.');
+      setTimeout(function () { window.print(); }, 700);
+    });
+  }
 
   render();
 })();
