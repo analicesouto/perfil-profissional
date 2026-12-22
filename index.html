@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Professional Profile | IBM Quality Engineering</title>
+<style>
+  :root {
+    --navy: #1f2d44;
+    --navy-2: #2b3c5a;
+    --blue: #0f62fe;
+    --blue-soft: #e8f0fe;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --line: #d9e1ee;
+    --text: #1b2433;
+    --heading: #0a2540;
+    --muted: #5b6b82;
+    --on-dark: #d3dcea;
+    --on-dark-soft: #a9bbd6;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.14); color: #fff; }
+  .toolbar-in { max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .brand { font-weight: 700; letter-spacing: .12em; font-size: 13px; white-space: nowrap; }
+  .nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav a { color: var(--on-dark-soft); text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .nav a:hover { color: #fff; background: rgba(255,255,255,.12); }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .status { font-size: 12px; color: var(--on-dark-soft); white-space: nowrap; }
+  .status.dirty { color: #fcd34d; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.4);
+    padding: 7px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; line-height: 1.5; }
+  .btn:hover { background: rgba(255,255,255,.14); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); }
+  .btn.primary:hover { background: #0353e9; }
+  .btn.active { background: rgba(255,255,255,.2); border-color: #fff; }
+  .btn.ghost { border-color: transparent; color: var(--on-dark-soft); }
+
+  /* ---------- hero ---------- */
+  .hero-wrap {
+    background: radial-gradient(circle at 85% 20%, rgba(15,98,254,0.18) 0%, transparent 50%),
+                linear-gradient(180deg, #0c1a30 0%, #162846 100%);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero { max-width: 1160px; margin: 0 auto; padding: 76px 24px 68px; }
+  .hero-in { max-width: 860px; }
+  .hero-kicker {
+    font-size: 13px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: block;
+  }
+  h1 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -.01em; font-weight: 700; color: #ffffff; }
+  h1 .sep { color: var(--on-dark-soft); font-weight: 300; margin: 0 .22em; opacity: 0.6; }
+  h1 .role { display: block; font-size: .45em; letter-spacing: .06em; margin-top: 6px; font-weight: 600; color: #93c5fd; }
+  .subtitle { font-size: 15.5px; color: var(--on-dark); margin: 12px 0 18px; font-weight: 500; }
+  .summary p { color: #e2e8f0; margin: 0 0 16px; font-size: 15.5px; line-height: 1.65; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
+  .badge { font-size: 12.5px; padding: 6px 14px; border-radius: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #f8fafc; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(4px); }
+  
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #ffffff;
+    background: #0f62fe;
+    border: 2px solid #0f62fe;
+    padding: 13px 26px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 98, 254, 0.35);
+    transition: all .2s ease;
+  }
+  .btn-cta:hover {
+    background: #0353e9;
+    border-color: #0353e9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 98, 254, 0.45);
+  }
+  .btn-cta.alt {
+    background: #ffffff;
+    color: #0c1a30;
+    border-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  }
+  .btn-cta.alt:hover {
+    background: #f8fafc;
+    border-color: #f8fafc;
+    color: #0f62fe;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+  }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; }
+  section { padding: 60px 0 0; }
+  .head { margin-bottom: 24px; max-width: 760px; }
+  .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+  h2.title { font-size: clamp(22px, 2.8vw, 28px); line-height: 1.25; margin: 6px 0 6px; letter-spacing: -.01em; color: var(--heading); font-weight: 700; }
+  h2.title em { font-style: normal; color: inherit; }
+  .lead { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(10, 37, 64, 0.04), 0 1px 2px rgba(10, 37, 64, 0.02);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 8px 24px rgba(10, 37, 64, 0.07), 0 2px 6px rgba(10, 37, 64, 0.03);
+    border-color: #c5d3e8;
+  }
+  .ico { width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); }
+  .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 6px 0 8px; font-size: 18px; line-height: 1.3; color: var(--heading); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- journey (carreira) ---------- */
+  .jr-list { position: relative; max-width: 900px; padding-left: 30px; }
+  .jr-list::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .jr { position: relative; margin-bottom: 18px; }
+  .jr::before { content: ""; position: absolute; left: -29px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
+  .jr:first-child::before { background: var(--blue); }
+  .jr-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+  .jr .co { font-size: 18px; font-weight: 700; color: var(--heading); }
+  .jr .per { font-size: 13px; color: var(--blue); font-weight: 600; }
+  .jr .rl { font-size: 15px; font-weight: 600; color: var(--text); margin: 2px 0 8px; display: block; }
+  .jr p { margin-bottom: 10px; }
+  .jr .client { display: block; font-size: 14px; font-weight: 600; color: var(--blue); margin: 0 0 10px; }
+  .projs-title { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+  .proj { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .proj-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+  .proj .pn { font-size: 16px; font-weight: 700; color: var(--heading); }
+  .proj .pp { font-size: 13px; color: var(--blue); font-weight: 600; }
+  .jr .skl { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .jr .skl strong { color: var(--heading); }
+  .bul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .bul li { position: relative; padding-left: 18px; margin: 6px 0; color: var(--muted); font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .bul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .bul li > span:first-child { flex: 1; }
+  .hl { background: var(--blue-soft); border-left: 3px solid var(--blue); border-radius: 4px; padding: 10px 14px; margin: 6px 0; font-size: 15px; color: var(--text); }
+  .hl .hd { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); display: block; }
+
+  /* ---------- stats ---------- */
+  .notice { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #1e3a8a; background: #eef4ff; border: 1px solid #c9dbff;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 20px; }
+  .notice .ico { width: 28px; height: 28px; flex: none; background: #fff; }
+  .notice .ico svg { width: 16px; height: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat .val { font-size: clamp(36px, 4.6vw, 52px); font-weight: 800; line-height: 1; margin: 16px 0 8px; letter-spacing: -.02em; color: var(--blue); display: block; min-width: 1ch; }
+  .stat .lbl { color: var(--text); font-size: 15px; font-weight: 500; }
+  .stat .prov { position: absolute; top: 14px; right: 14px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+    color: #92400e; border: 1px dashed #d97706; border-radius: 4px; padding: 2px 7px; background: #fffbeb; cursor: default; font-family: inherit; }
+  .stat .prov.real { color: #166534; border-color: #16a34a; background: #f0fdf4; }
+  button.prov { cursor: pointer; }
+  .effort { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .effort-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 16px; margin-bottom: 22px; }
+  .effort-title { font-size: 22px; margin: 0; color: var(--heading); font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .effort-client { font-size: 13.5px; font-weight: 600; color: var(--navy); background: var(--blue-soft); border: 1px solid #c9dbff; padding: 5px 12px; border-radius: 6px; }
+  .effort-projs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proj-card { padding: 24px; position: relative; border-top: 3px solid var(--blue); display: flex; flex-direction: column; justify-content: flex-start; transition: transform .2s ease, box-shadow .2s ease; }
+  .proj-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,98,254,0.08); }
+  .proj-card .proj-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .proj-card .proj-meta { display: flex; align-items: center; gap: 10px; }
+  .proj-card .ico { width: 34px; height: 34px; border-radius: 6px; }
+  .proj-card .ico svg { width: 18px; height: 18px; }
+  .proj-card .pn { margin: 0; font-size: 17px; font-weight: 700; color: var(--heading); }
+  .proj-card .pp-badge { font-size: 11.5px; font-weight: 600; color: var(--blue); background: var(--blue-soft); padding: 3px 8px; border-radius: 4px; border: 1px solid #c9dbff; white-space: nowrap; }
+  .proj-card .bul { margin-top: 10px; }
+  .proj-card .bul li { font-size: 14.5px; line-height: 1.55; }
+
+  /* ---------- stack ---------- */
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stack .card { padding: 22px; }
+  .stack .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .stack .hd .ico { width: 36px; height: 36px; border-radius: 6px; }
+  .stack .hd h3 { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--heading); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 5px 12px; border-radius: 4px; color: var(--navy);
+    background: var(--blue-soft); border: 1px solid #c9dbff; font-weight: 500; }
+
+  /* ---------- innovation & knowledge sharing ---------- */
+  .sec-intro { max-width: 820px; margin: 0 0 22px; color: var(--muted); font-size: 16px; }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .ai-card { padding: 24px; position: relative; }
+  .ai-card .date-pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; background: var(--blue-soft); color: var(--navy); border: 1px solid #c9dbff; margin-bottom: 12px; }
+  .ai-card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--heading); line-height: 1.35; }
+  .ai-card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .ai-card .chips { margin-top: 10px; }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .skills .card h3 { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+  .skills .ico { width: 34px; height: 34px; }
+
+  /* ---------- academic & certifications separated ---------- */
+  .acad-grid, .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .acad-card, .cert-card { padding: 24px; position: relative; border-top: 3px solid var(--blue); display: flex; flex-direction: column; justify-content: flex-start; transition: transform .2s ease, box-shadow .2s ease; }
+  .acad-card:hover, .cert-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,98,254,0.08); }
+  .acad-card .acad-hd, .cert-card .cert-hd { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .acad-card .ico, .cert-card .ico { width: 36px; height: 36px; border-radius: 6px; flex: none; }
+  .acad-card .deg, .cert-card .deg { font-size: 16.5px; font-weight: 700; color: var(--heading); margin: 0; line-height: 1.35; }
+  .acad-card .inst, .cert-card .inst { font-size: 14.5px; font-weight: 600; color: var(--blue); margin-top: 4px; display: block; }
+  .acad-card .per, .cert-card .per { font-size: 13px; color: var(--muted); margin-top: 6px; display: block; }
+  .cert-card .status-tag { display: inline-block; font-size: 11.5px; font-weight: 600; color: #1e40af; background: var(--blue-soft); border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 4px; margin-top: 10px; width: fit-content; }
+
+  /* ---------- next chapter ---------- */
+  .tl { position: relative; max-width: 820px; padding-left: 30px; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-item::before { content: ""; position: absolute; left: -29px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
+  .tl-item .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .pill { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; background: var(--blue-soft); color: var(--navy); border: 1px solid #c9dbff; font-weight: 700; }
+  .date { font-size: 13px; color: var(--muted); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 40px 0 10px; border-top: 1px solid var(--line); margin-top: 80px; }
+
+  /* ---------- edit mode ---------- */
+  .editing .editable { outline: 1px dashed var(--blue); outline-offset: 3px; border-radius: 3px; background: rgba(15,98,254,.06); cursor: text; min-width: 1ch; display: inline-block; }
+  .editing .editable:focus { outline: 2px solid var(--blue); background: rgba(15,98,254,.12); }
+  .editing .hero-wrap .editable { outline-color: var(--on-dark-soft); background: rgba(255,255,255,.12); }
+  .editing .ai .editable { outline-color: var(--on-dark-soft); background: rgba(255,255,255,.12); }
+  .editing .summary p.editable, .editing .card p.editable, .editing .desc.editable, .editing .tool .fv.editable, .editing .jr .rl.editable,
+  .editing .sec-intro.editable, .editing .sec-note.editable { display: block; }
+  .editing h3.editable, .editing .tag.editable { display: block; }
+  .x { font: inherit; width: 20px; height: 20px; line-height: 1; padding: 0; border-radius: 50%; border: 1px solid #ef4444; background: #fee2e2; color: #b91c1c; cursor: pointer; font-size: 13px; flex: none; }
+  .x:hover { background: #ef4444; color: #fff; }
+  .x.abs { position: absolute; top: 10px; right: 10px; z-index: 3; }
+  .add-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--blue); background: #fff; border: 1px dashed var(--blue);
+    padding: 7px 14px; border-radius: 6px; cursor: pointer; margin-top: 14px; }
+  .add-btn:hover { background: var(--blue-soft); }
+  .ai .add-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .ai .add-btn:hover { background: rgba(255,255,255,.14); }
+  .add-btn.chip-add { margin: 0; padding: 3px 10px; font-size: 12px; }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; transition: .3s; z-index: 100;
+    background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; pointer-events: none; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .effort-projs-grid, .ai-grid, .acad-grid, .cert-grid { grid-template-columns: 1fr; }
+    .stack { grid-template-columns: repeat(2, 1fr); }
+    .nav { display: none; }
+  }
+  @media (max-width: 640px) {
+    .stats, .stack, .ai-grid, .effort-projs-grid, .acad-grid, .cert-grid { grid-template-columns: 1fr; }
+    .toolbar-in { flex-wrap: wrap; }
+    .status { display: none; }
+    .hero { padding: 56px 24px 48px; }
+    section { padding-top: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- print / PDF ---------- */
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toolbar, .toast, .add-btn, .x, .cta { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .card, .ai, .pillar, .tool, .tl-item, .jr, .stat { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+    .hero { padding: 24px; }
+    section { padding-top: 36px; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-in">
+    <div class="brand">IBM · QUALITY ENGINEERING</div>
+    <nav class="nav" aria-label="Seções">
+      <a href="#academic">Formação Acadêmica</a>
+      <a href="#journey">Journey</a>
+      <a href="#contributions">Contributions</a>
+      <a href="#stack">Stack</a>
+      <a href="#ai">Inovação & IA</a>
+      <a href="#certifications">Certificações</a>
+    </nav>
+    <div class="actions">
+      <span id="status" class="status">Salvo</span>
+      <button id="btnEdit" class="btn" type="button">Editar</button>
+      <button id="btnSave" class="btn primary" type="button">Salvar</button>
+      <button id="btnPdf" class="btn" type="button">Exportar PDF</button>
+      <button id="btnReset" class="btn ghost" type="button" title="Restaurar conteúdo inicial">Restaurar</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero-wrap"><div id="hero" class="hero"></div></div>
+<main id="app"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'ibm-professional-profile-v20';
+
+  /* ================= dados iniciais ================= */
+  var DEFAULT = {
+    name: 'ANALICE SOUTO',
+    role: 'QUALITY ENGINEER',
+    subtitle: 'IBM | Quality Engineering & Software Automation',
+    summary: [
+      'Quality Engineer com experiência em garantia da qualidade de software, automação de testes e validação de soluções em arquiteturas de microsserviços e sistemas legados. Atuação em diferentes projetos e etapas do ciclo de desenvolvimento, abrangendo planejamento e execução de testes, análise de requisitos, homologações e validação de regras de negócio. Combino conhecimento técnico e visão de negócio, com foco na melhoria contínua e na confiabilidade das entregas.',
+      'Também possuo experiência na aplicação de Inteligência Artificial, utilizando IBM Bob e agentes inteligentes para otimizar processos de QA, apoiar o planejamento de testes e disseminar boas práticas entre equipes.'
+    ],
+    badges: [],
+    journey: [
+      {
+        company: 'IBM Brasil', period: 'out. de 2025 – atual', role: 'Quality Assurance Fullstack',
+        text: 'Atuação na garantia da qualidade de software em arquitetura de microsserviços e sistemas legados, com foco em automação de testes de APIs, validação de regras de negócio e aplicação de IA no ciclo de QA.',
+        bullets: [
+          'Planejamento, estruturação e execução de cenários de testes funcionais, regressivos e de integração.',
+          'Automação de testes em microsserviços e validações integradas com desenvolvimento e POs.',
+          'Aplicação de Inteligência Artificial (IBM Bob e agentes inteligentes) na aceleração das atividades de QA.'
+        ],
+        highlights: []
+      },
+      {
+        company: 'Viveo', period: 'jan. de 2025 – out. de 2025 · 10 meses', role: 'QA | Automação e melhoria contínua',
+        text: 'Atuação como QA com foco em automação de rotinas e melhoria contínua de processos, garantindo qualidade e padronização em sistemas corporativos.',
+        bullets: [
+          'Automação de rotinas e processos de trabalho, com ganho de eficiência operacional.',
+          'Co-liderança da Comunidade Técnica da equipe de Sistemas Corporativos, promovendo a troca de conhecimento e a cultura de qualidade.',
+          'Validação e melhoria da documentação técnica de desenvolvimento e suporte, com foco em excelência e rastreabilidade.',
+          'Condução de workshops e treinamentos internos sobre boas práticas de automação de testes.'
+        ],
+        highlights: []
+      },
+      {
+        company: 'IBM Brasil', period: 'set. de 2022 – ago. de 2024 · 2 anos', role: 'Associate Test Analyst | Quality Assurance Consulting',
+        text: 'Criação e execução de casos de teste com Gherkin, TDD e BDD, identificação e reporte de bugs e melhoria contínua dos sistemas.',
+        bullets: [
+          'Execução de testes de regressão, funcionais e de integração, com cobertura e aderência aos critérios de aceite.',
+          'Refinamento de User Stories com stakeholders, alinhando soluções de BI às necessidades do negócio.'
+        ],
+        highlights: []
+      },
+      {
+        company: 'Igreja Messiânica Mundial do Brasil', period: 'ago. de 2019 – ago. de 2022 · 3 anos 1 mês', role: 'Systems Assistant | Departamento de TI',
+        text: 'Desenvolvimento e suporte a sistemas na plataforma GeneXus, integrando back-end e front-end para atender necessidades operacionais e de negócio.',
+        bullets: [
+          'Gestão de dados em Microsoft SQL Server e análise de sistemas legados, identificando melhorias.',
+          'Suporte técnico e esclarecimento de dúvidas funcionais a usuários.'
+        ],
+        highlights: []
+      }
+    ],
+    statsNote: 'Fonte: extração do Jira (apontamento de horas), de 01/01/2026 a 18/12/2026. Valores arredondados para baixo.',
+    stats: [
+      { value: '1.995+', label: 'Horas registradas no Jira em 2026', prov: false },
+      { value: '60+', label: 'Épicos e demandas acompanhadas', prov: false },
+      { value: '400+', label: 'Itens de trabalho no Jira', prov: false },
+      { value: '300+', label: 'Tarefas de teste: planejamento, Octane, execução e homologação', prov: false }
+    ],
+    effort: {
+      title: 'Distribuição do esforço em 2026',
+      client: 'Cliente: Bradesco Seguros | Janeiro de 2026 – Dezembro de 2026',
+      projects: [
+        { name: 'Serviços GPRS', period: 'Janeiro de 2026 – Dezembro de 2026', bullets: [
+          'Atuação em diferentes etapas do ciclo de desenvolvimento, integrando qualidade técnica, visão de negócio e metodologias ágeis.',
+          'Utilização de Inteligência Artificial (IBM Bob) para otimização da criação de cenários de testes.',
+          'Participação na definição de requisitos e facilitação de atividades ágeis.'
+        ] },
+        { name: 'WAS', period: 'Junho de 2026 – Setembro de 2026', bullets: [
+          'Participação em projeto de migração de serviços legados para microsserviços, utilizando Inteligência Artificial como recurso central da modernização.',
+          'Planejamento, elaboração e execução de cenários de testes e validação das soluções migradas.',
+          'Orientação e apoio técnico a outros profissionais de QA, contribuindo para a padronização dos processos e qualidade das entregas.'
+        ] },
+        { name: 'CNPJ Alfanumérico', period: 'Maio de 2026 – Julho de 2026', bullets: [
+          'Atuação na adequação de sistemas à Instrução Normativa RFB nº 2.229/2024.',
+          'Validação de adaptações em campos e estruturas de banco de dados para suportar o novo formato de CNPJ.',
+          'Trabalho colaborativo com desenvolvedores no planejamento, execução de testes e identificação de inconsistências.'
+        ] },
+        { name: 'Auditoria Médica', period: 'Novembro de 2026 – Dezembro de 2026', bullets: [
+          'Atuação na qualidade de sistemas legados (Web) e soluções baseadas em microsserviços.',
+          'Planejamento, elaboração e execução de cenários de testes, validação de funcionalidades e identificação de inconsistências.',
+          'Colaboração com desenvolvedores para validação das implementações e garantia da qualidade das entregas.'
+        ] }
+      ]
+    },
+    stack: [
+      { cat: 'Linguagens & Desenvolvimento', items: ['Java', 'Gherkin', 'SQL', 'GeneXus'] },
+      { cat: 'Automação & Frameworks de Testes', items: ['REST Assured', 'Cucumber (BDD)', 'JUnit', 'Maven', 'TDD / BDD'] },
+      { cat: 'Arquitetura & Testes de APIs', items: ['Microsserviços', 'APIs REST', 'Insomnia', 'Validação de Contratos'] },
+      { cat: 'Inteligência Artificial & Inovação', items: ['Generative AI', 'IBM Bob (IA)', 'Agentes de IA para Testes', 'Geração de Cenários'] },
+      { cat: 'Bancos de Dados & Persistência', items: ['IBM DB2', 'MongoDB', 'Microsoft SQL Server'] },
+      { cat: 'CI/CD, Gestão & Governança Ágil', items: ['Bamboo (CI/CD)', 'Git', 'Jira', 'Micro Focus ALM Octane', 'Confluence'] }
+    ],
+    ai: {
+      desc: 'Iniciativas de multiplicação de conhecimento e disseminação de soluções com Inteligência Artificial aplicadas ao processo de qualidade em 2026.',
+      milestones: [
+        {
+          date: 'SETEMBRO / 2026',
+          title: 'Compartilhamento de conhecimento em automação',
+          text: 'Realizei uma passagem de conhecimento para outros profissionais de QA sobre automação de testes em microsserviços utilizando IBM Bob (IA), compartilhando práticas e recursos aplicados ao processo de qualidade.',
+          tags: ['IBM Bob (IA)', 'Automação de Testes', 'Microsserviços', 'Capacitação de QA']
+        },
+        {
+          date: 'DEZEMBRO / 2026',
+          title: 'Disseminação de soluções com agentes de IA',
+          text: 'Tive a oportunidade de compartilhar conhecimentos com uma equipe de outro projeto, apresentando agentes de Inteligência Artificial que auxiliam no planejamento, estruturação e elaboração de cenários de testes.',
+          tags: ['Agentes de IA', 'Planejamento de Testes', 'Geração de Cenários', 'Colaboração']
+        }
+      ]
+    },
+    education: {
+      academic: [
+        {
+          degree: 'Especialização em Tecnologias e Sistemas de Informação',
+          institution: 'Universidade Federal do ABC (UFABC)',
+          period: 'Concluído: dez/2026'
+        },
+        {
+          degree: 'Tecnologia em Análise e Desenvolvimento de Sistemas',
+          institution: 'Faculdade de Tecnologia de São Paulo (FATEC-SP)',
+          period: 'Concluído: dez/2024'
+        }
+      ],
+      courses: [
+        {
+          title: 'Inglês como segundo idioma',
+          institution: 'EF English Live',
+          period: 'Concluído em dez/2022',
+          status: 'Inglês em desenvolvimento para nível intermediário'
+        },
+        {
+          title: 'Inglês Intermediário',
+          institution: 'Microcamp Tecnologia',
+          period: '300 h · Concluído em mai/2016',
+          status: 'Inglês em desenvolvimento para nível intermediário'
+        }
+      ]
+    },
+    timeline: [
+      { type: 'Certificação', date: '[data prevista]', title: 'Próxima certificação', text: 'Registre aqui certificações e treinamentos concluídos ou planejados.' },
+      { type: 'Responsabilidade', date: '[data]', title: 'Nova responsabilidade assumida', text: 'Registre novas frentes de atuação, projetos e reconhecimentos.' },
+      { type: 'Tecnologia', date: '[data]', title: 'Nova tecnologia ou iniciativa de IA', text: 'Registre novas ferramentas dominadas e iniciativas de inovação.' }
+    ]
+  };
+
+  /* ================= estado ================= */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function load() {
+    var base = clone(DEFAULT);
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object' && Array.isArray(o.stats) &&
+            Array.isArray(o.journey) && Array.isArray(o.stack) &&
+            Array.isArray(o.timeline) && Array.isArray(o.summary) && Array.isArray(o.badges) &&
+            o.ai && Array.isArray(o.ai.milestones)) {
+          return Object.assign(base, o);
+        }
+      }
+    } catch (e) { /* armazenamento indisponível ou dado inválido: usa o padrão */ }
+    return base;
+  }
+
+  var state = load();
+  var editing = false;
+  var dirty = false;
+  var firstRender = true;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function get(path) { return path.reduce(function (o, k) { return o[k]; }, state); }
+  function set(path, v) {
+    var p = path.slice(0, -1).reduce(function (o, k) { return o[k]; }, state);
+    p[path[path.length - 1]] = v;
+    setDirty(true);
+  }
+
+  /* ================= helpers de DOM ================= */
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (k === 'class') e.className = v;
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(e, arguments[i]);
+    return e;
+  }
+  function append(parent, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { append(parent, x); }); return; }
+    parent.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+
+  /* Elemento de texto editável vinculado a um caminho do estado */
+  function T(tag, cls, path) {
+    var e = h(tag, { class: cls || '' });
+    e.textContent = get(path);
+    if (editing) {
+      try { e.contentEditable = 'plaintext-only'; } catch (err) { e.contentEditable = 'true'; }
+      if (e.contentEditable !== 'plaintext-only') e.contentEditable = 'true';
+      e.spellcheck = false;
+      e.classList.add('editable');
+      e.addEventListener('input', function () { set(path, e.textContent); });
+      e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); e.blur(); } });
+    }
+    return e;
+  }
+
+  function delBtn(arrPath, i, abs) {
+    if (!editing) return null;
+    return h('button', { class: 'x' + (abs ? ' abs' : ''), type: 'button', title: 'Remover', 'aria-label': 'Remover',
+      onclick: function () { get(arrPath).splice(i, 1); setDirty(true); render(); } }, '×');
+  }
+  function addBtn(label, fn, extra) {
+    if (!editing) return null;
+    return h('button', { class: 'add-btn' + (extra ? ' ' + extra : ''), type: 'button', onclick: function () { fn(); setDirty(true); render(); } }, label);
+  }
+
+  function chips(path) {
+    var arr = get(path);
+    return h('div', { class: 'chips' },
+      arr.map(function (_, j) {
+        return h('span', { class: 'chip' }, T('span', '', path.concat([j])), delBtn(path, j, false));
+      }),
+      addBtn('+ item', function () { arr.push('Novo item'); }, 'chip-add')
+    );
+  }
+
+  /* ================= ícones (SVG estático) ================= */
+  var ICONS = {
+    check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    bug: '<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 7l-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    term: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'
+  };
+  function icon(name) {
+    var s = h('span', { class: 'ico', 'aria-hidden': 'true' });
+    s.innerHTML = '<svg viewBox="0 0 24 24">' + (ICONS[name] || ICONS.star) + '</svg>';
+    return s;
+  }
+  var STAT_ICONS = ['zap', 'layers', 'doc', 'check', 'refresh', 'bug', 'users'];
+  var STACK_ICONS = ['code', 'zap', 'layers', 'cpu', 'db', 'doc'];
+  var SKILL_ICONS = ['code', 'users', 'cpu', 'star'];
+
+  function head(kicker, titleParts, lead) {
+    return h('div', { class: 'head' },
+      h('div', { class: 'kicker' }, kicker),
+      h('h2', { class: 'title' }, titleParts),
+      lead ? h('p', { class: 'lead' }, lead) : null);
+  }
+  function sec(id, children) {
+    return h('section', { id: id, class: 'reveal' }, children);
+  }
+
+  /* ================= seções ================= */
+  function hero() {
+    return h('div', { class: 'hero-in' },
+      h('div', { class: 'hero-kicker' }, 'Perfil Profissional'),
+      h('h1', {}, T('span', 'name', ['name']), h('span', { class: 'sep' }, '|'), T('span', 'role', ['role'])),
+      T('p', 'subtitle', ['subtitle']),
+      h('div', { class: 'summary' }, state.summary.map(function (_, i) { return T('p', '', ['summary', i]); })),
+      state.badges && state.badges.length ? h('div', { class: 'badges' }, state.badges.map(function (_, i) { return T('span', 'badge', ['badges', i]); })) : null,
+      h('div', { class: 'cta' },
+        h('a', { class: 'btn-cta', href: '#journey' }, 'Ver minha trajetória ↓'),
+        h('a', { class: 'btn-cta alt', href: '#contributions' }, 'Ver contribuições →')));
+  }
+
+  function journey() {
+    return sec('journey', [
+      head('01 · My Journey', 'Minha Trajetória Profissional'),
+      h('div', { class: 'jr-list' }, state.journey.map(function (j, i) {
+        return h('div', { class: 'jr' },
+          h('div', { class: 'card' },
+            delBtn(['journey'], i, true),
+            h('div', { class: 'jr-top' },
+              T('span', 'co', ['journey', i, 'company']),
+              T('span', 'per', ['journey', i, 'period'])),
+            T('span', 'rl', ['journey', i, 'role']),
+            j.client ? T('span', 'client', ['journey', i, 'client']) : null,
+            T('p', '', ['journey', i, 'text']),
+            (j.projects && j.projects.length)
+              ? h('div', { class: 'projs' },
+                  h('div', { class: 'projs-title' }, 'Projetos'),
+                  j.projects.map(function (p, pi) {
+                    return h('div', { class: 'proj' },
+                      h('div', { class: 'proj-top' },
+                        T('span', 'pn', ['journey', i, 'projects', pi, 'name']),
+                        T('span', 'pp', ['journey', i, 'projects', pi, 'period']),
+                        delBtn(['journey', i, 'projects'], pi, false)),
+                      h('ul', { class: 'bul' },
+                        p.bullets.map(function (_, b) {
+                          return h('li', {}, T('span', '', ['journey', i, 'projects', pi, 'bullets', b]), delBtn(['journey', i, 'projects', pi, 'bullets'], b, false));
+                        }),
+                        editing ? h('li', {}, addBtn('+ tópico', function () { p.bullets.push('Novo tópico'); }, 'chip-add')) : null));
+                  }))
+              : null,
+            j.skillsLine ? h('p', { class: 'skl' }, h('strong', {}, 'Competências técnicas: '), T('span', '', ['journey', i, 'skillsLine'])) : null,
+            (j.bullets && j.bullets.length) || editing
+              ? h('ul', { class: 'bul' },
+                  (j.bullets || []).map(function (_, b) {
+                    return h('li', {}, T('span', '', ['journey', i, 'bullets', b]), delBtn(['journey', i, 'bullets'], b, false));
+                  }),
+                  editing ? h('li', {}, addBtn('+ tópico', function () { (j.bullets = j.bullets || []).push('Novo tópico'); }, 'chip-add')) : null)
+              : null,
+            (j.highlights || []).map(function (_, k) {
+              return h('div', { class: 'hl' },
+                T('span', 'hd', ['journey', i, 'highlights', k, 'when']),
+                T('span', '', ['journey', i, 'highlights', k, 'text']),
+                delBtn(['journey', i, 'highlights'], k, false));
+            }),
+            editing ? addBtn('+ destaque (data e texto)', function () { (j.highlights = j.highlights || []).push({ when: '[mês/ano]', text: 'Descreva o destaque.' }); }, 'chip-add') : null));
+      })),
+      addBtn('+ Adicionar experiência', function () {
+        state.journey.push({ company: 'Empresa', period: '[período]', role: 'Cargo', text: 'Descreva a atuação.', bullets: [], highlights: [] });
+      })
+    ]);
+  }
+
+  function contributions() {
+    return sec('contributions', [
+      head('02 · My Contributions', 'Impacto em Números'),
+      h('div', { class: 'notice' }, icon('doc'), T('span', '', ['statsNote'])),
+      h('div', { class: 'stats' }, state.stats.map(function (s, i) {
+        var prov = s.prov
+          ? (editing ? h('button', { class: 'prov', type: 'button', title: 'Marcar como dado real',
+              onclick: function () { s.prov = false; setDirty(true); render(); } }, 'estimativa') : h('span', { class: 'prov' }, 'estimativa'))
+          : (editing ? h('button', { class: 'prov real', type: 'button', title: 'Marcar como estimativa',
+              onclick: function () { s.prov = true; setDirty(true); render(); } }, 'real') : null);
+        var val = T('span', 'val', ['stats', i, 'value']);
+        if (!editing) val.setAttribute('data-count', s.value);
+        return h('div', { class: 'card stat' },
+          icon(STAT_ICONS[i] || 'star'),
+          prov,
+          delBtn(['stats'], i, true),
+          val,
+          T('div', 'lbl', ['stats', i, 'label']));
+      })),
+      addBtn('+ Adicionar indicador', function () { state.stats.push({ value: '0', label: 'Novo indicador', prov: true }); }),
+      effortBlock()
+    ]);
+  }
+
+  var PROJ_ICONS = ['layers', 'refresh', 'doc', 'check'];
+  function effortBlock() {
+    var ef = state.effort;
+    if (!ef || !Array.isArray(ef.projects)) return null;
+    return h('div', { class: 'effort' },
+      h('div', { class: 'effort-head' },
+        h('h3', { class: 'effort-title' },
+          icon('layers'),
+          T('span', '', ['effort', 'title'])),
+        ef.client ? T('div', 'effort-client', ['effort', 'client']) : null),
+      h('div', { class: 'effort-projs-grid' }, ef.projects.map(function (p, pi) {
+        return h('div', { class: 'card proj-card' },
+          delBtn(['effort', 'projects'], pi, true),
+          h('div', { class: 'proj-header' },
+            h('div', { class: 'proj-meta' },
+              icon(PROJ_ICONS[pi % PROJ_ICONS.length] || 'layers'),
+              T('h4', 'pn', ['effort', 'projects', pi, 'name'])),
+            T('span', 'pp-badge', ['effort', 'projects', pi, 'period'])),
+          h('ul', { class: 'bul' },
+            (p.bullets || []).map(function (_, bi) {
+              return h('li', {},
+                T('span', '', ['effort', 'projects', pi, 'bullets', bi]),
+                delBtn(['effort', 'projects', pi, 'bullets'], bi, false));
+            }),
+            editing ? h('li', {}, addBtn('+ tópico', function () { (p.bullets = p.bullets || []).push('Novo tópico'); }, 'chip-add')) : null));
+      })),
+      editing ? addBtn('+ Adicionar projeto', function () {
+        ef.projects.push({ name: 'Novo Projeto', period: '[período]', bullets: ['Descrição da atividade'] });
+      }) : null);
+  }
+
+  function stack() {
+    return sec('stack', [
+      head('03 · Technology Stack', 'Tecnologias e Ferramentas de Engenharia de Qualidade',
+        'Competências técnicas estruturadas por afinidade: desenvolvimento, automação, microsserviços, inteligência artificial, persistência e governança ágil.'),
+      h('div', { class: 'stack' }, state.stack.map(function (_, i) {
+        return h('div', { class: 'card' },
+          delBtn(['stack'], i, true),
+          h('div', { class: 'hd' }, icon(STACK_ICONS[i] || 'layers'), T('h3', '', ['stack', i, 'cat'])),
+          chips(['stack', i, 'items']));
+      })),
+      editing ? addBtn('+ Adicionar categoria', function () { state.stack.push({ cat: 'Nova categoria', items: ['Nova tecnologia'] }); }) : null
+    ]);
+  }
+
+  function aiSection() {
+    var ai = state.ai;
+    if (!ai) return null;
+    var ms = ai.milestones || [];
+    return sec('ai', [
+      head('04 · Innovation & Knowledge Sharing', 'Iniciativas de Inovação e Compartilhamento com IA'),
+      ai.desc ? T('p', 'sec-intro', ['ai', 'desc']) : null,
+      h('div', { class: 'ai-grid' }, ms.map(function (m, i) {
+        return h('div', { class: 'card ai-card' },
+          delBtn(['ai', 'milestones'], i, true),
+          T('span', 'date-pill', ['ai', 'milestones', i, 'date']),
+          T('h3', '', ['ai', 'milestones', i, 'title']),
+          T('p', '', ['ai', 'milestones', i, 'text']),
+          m.tags ? chips(['ai', 'milestones', i, 'tags']) : null);
+      })),
+      editing ? addBtn('+ Adicionar iniciativa', function () {
+        (ai.milestones = ai.milestones || []).push({
+          date: 'MÊS / ANO',
+          title: 'Título da iniciativa',
+          text: 'Descrição da iniciativa.',
+          tags: ['Nova competência']
+        });
+      }) : null
+    ]);
+  }
+
+  function academicSection() {
+    var edu = state.education;
+    if (!edu || !Array.isArray(edu.academic)) return null;
+    return sec('academic', [
+      h('div', { class: 'head' },
+        h('h2', { class: 'title' }, 'FORMAÇÃO ACADÊMICA')),
+      h('div', { class: 'acad-grid' }, edu.academic.map(function (_, i) {
+        return h('div', { class: 'card acad-card' },
+          delBtn(['education', 'academic'], i, true),
+          h('div', { class: 'acad-hd' },
+            icon('doc'),
+            h('div', {},
+              T('h3', 'deg', ['education', 'academic', i, 'degree']),
+              T('span', 'inst', ['education', 'academic', i, 'institution']),
+              T('span', 'per', ['education', 'academic', i, 'period']))));
+      })),
+      editing ? addBtn('+ Adicionar formação acadêmica', function () {
+        (edu.academic = edu.academic || []).push({ degree: 'Novo Curso', institution: 'Instituição', period: 'Concluído: [mês/ano]' });
+      }) : null
+    ]);
+  }
+
+  function certificationsSection() {
+    var edu = state.education;
+    if (!edu || !Array.isArray(edu.courses)) return null;
+    return sec('certifications', [
+      head('Certificações & Idiomas', 'Certificações e Cursos Complementares'),
+      h('div', { class: 'cert-grid' }, edu.courses.map(function (_, i) {
+        return h('div', { class: 'card cert-card' },
+          delBtn(['education', 'courses'], i, true),
+          h('div', { class: 'cert-hd' },
+            icon('star'),
+            h('div', {},
+              T('h3', 'deg', ['education', 'courses', i, 'title']),
+              T('span', 'inst', ['education', 'courses', i, 'institution']),
+              T('span', 'per', ['education', 'courses', i, 'period']))),
+          edu.courses[i].status ? T('div', 'status-tag', ['education', 'courses', i, 'status']) : null);
+      })),
+      editing ? addBtn('+ Adicionar certificação / curso', function () {
+        (edu.courses = edu.courses || []).push({ title: 'Novo Curso', institution: 'Instituição', period: '[período]', status: 'Inglês em desenvolvimento para nível intermediário' });
+      }) : null
+    ]);
+  }
+
+  function nextChapter() {
+    return sec('next', [
+      head('Next Chapter', 'Evolução Contínua',
+        'Linha do tempo para registrar conquistas, projetos, certificações, treinamentos, reconhecimentos, novas tecnologias e responsabilidades.'),
+      h('div', { class: 'tl' }, state.timeline.map(function (_, i) {
+        return h('div', { class: 'tl-item' },
+          h('div', { class: 'card' },
+            delBtn(['timeline'], i, true),
+            h('div', { class: 'row' }, T('span', 'pill', ['timeline', i, 'type']), T('span', 'date', ['timeline', i, 'date'])),
+            T('h3', '', ['timeline', i, 'title']),
+            T('p', '', ['timeline', i, 'text'])));
+      })),
+      editing ? addBtn('+ Adicionar marco à linha do tempo', function () {
+        state.timeline.unshift({ type: 'Conquista', date: '[data]', title: 'Novo marco', text: 'Descreva a conquista, projeto, certificação ou responsabilidade.' });
+      }) : null
+    ]);
+  }
+
+  /* ================= render ================= */
+  function render() {
+    var app = document.getElementById('app');
+    document.body.classList.toggle('editing', editing);
+    var footer = h('footer', {}, 'Professional Profile · Analice Souto · IBM Quality Engineering');
+    document.getElementById('hero').replaceChildren(hero());
+    app.replaceChildren(academicSection(), journey(), contributions(), stack(), aiSection(), certificationsSection(), footer);
+    document.getElementById('btnEdit').textContent = editing ? 'Concluir edição' : 'Editar';
+    document.getElementById('btnEdit').classList.toggle('active', editing);
+    setupReveal();
+    setupCounts();
+    firstRender = false;
+  }
+
+  function setupReveal() {
+    var els = document.querySelectorAll('.reveal');
+    if (!firstRender || reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.05 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function countUp(el) {
+    var m = /^(\D*)([\d.]+)(.*)$/.exec(el.getAttribute('data-count') || '');
+    if (!m) return;
+    var pre = m[1], n = parseInt(m[2].replace(/\./g, ''), 10), suf = m[3], t0 = performance.now(), dur = 1000;
+    if (isNaN(n)) return;
+    (function frame(t) {
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(n * e).toLocaleString('pt-BR') + suf;
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = el.getAttribute('data-count');
+    })(t0);
+  }
+  function setupCounts() {
+    if (editing || reduceMotion || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); countUp(en.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.val[data-count]').forEach(function (e) { io.observe(e); });
+  }
+
+  /* ================= persistência e ações ================= */
+  var statusEl = document.getElementById('status');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function setDirty(v) {
+    dirty = v;
+    statusEl.textContent = v ? 'Alterações não salvas' : 'Salvo';
+    statusEl.classList.toggle('dirty', v);
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      setDirty(false);
+      toast('Alterações salvas neste navegador.');
+    } catch (e) {
+      toast('Não foi possível salvar: armazenamento do navegador indisponível.');
+    }
+  }
+
+  document.getElementById('btnEdit').addEventListener('click', function () {
+    editing = !editing;
+    render();
+    toast(editing ? 'Modo de edição ativo: clique nos textos para editar.' : 'Edição concluída. Use Salvar para manter as alterações.');
+  });
+  document.getElementById('btnSave').addEventListener('click', save);
+  document.getElementById('btnPdf').addEventListener('click', function () {
+    if (editing) { editing = false; render(); }
+    toast('Na janela de impressão, escolha “Salvar como PDF” e ative “Gráficos de segundo plano”.');
+    setTimeout(function () { window.print(); }, 700);
+  });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!window.confirm('Restaurar o conteúdo inicial? As alterações salvas serão removidas.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
+    state = clone(DEFAULT);
+    setDirty(false);
+    render();
+    toast('Conteúdo inicial restaurado.');
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
